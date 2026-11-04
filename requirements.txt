@@ -1,0 +1,31 @@
+# ==============================================================================
+# CS470 - AI vs. Real Image Classifier Requirements
+# ==============================================================================
+# BEFORE INSTALLING:
+# 1. Open your terminal and activate your active Miniconda environment:
+#      conda activate ai
+#
+# 2. Verify you are using the correct environment's pip:
+#      which pip   (should show: .../miniconda3/envs/ai/bin/pip)
+#
+# INSTALLATION COMMAND:
+#      pip install -r requirements.txt
+# ==============================================================================
+
+# PyTorch and Core Deep Learning Libraries
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Data Processing and Numerical Computing
+numpy>=1.22.0
+pandas>=1.3.0
+
+# Image Processing
+pillow>=9.0.0
+
+# Evaluation, Metrics, and Confusion Matrices
+scikit-learn>=1.0.0
+
+# Visualization and Plotting
+matplotlib>=3.5.0
+seaborn>=0.11.0
