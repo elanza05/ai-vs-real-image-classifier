@@ -1,0 +1,101 @@
+filepath,generator,label,category,image_id,source_real_id,photo_source,prompt,rgb_sha256
+real/animals_01.png,real,real,animals,real_001467,real_001467,coco,a herd of cows on a beach with people walking behind them,1c6fcd3951201ee725a6efd4cb4f9294f64e54a31c5be035885a1a9904d2b1d7
+flux_schnell/animals_01.png,flux_schnell,ai_generated,animals,flux_schnell_001467,real_001467,coco,a herd of cows on a beach with people walking behind them,252d7ade6fc31c4f2cf350e74f785f4cd2daf7b1b53881c6bca260bc917d67e5
+real/animals_02.png,real,real,animals,real_001475,real_001475,coco,a black and white cat,0a097175ba5bd537e614872377c9a1567788eeeb109512e31faccfbf036c4621
+flux_schnell/animals_02.png,flux_schnell,ai_generated,animals,flux_schnell_001475,real_001475,coco,a black and white cat,85eb070a0a2f71df0a52c7606c3066a5ac113f4df89714ffe1a3a798649054e4
+real/animals_03.png,real,real,animals,real_001484,real_001484,coco,two giraffes standing next to each other,aec6842416a752e5c9d4417726618d5143f43f51b155f136c76b4651ef82f310
+flux_schnell/animals_03.png,flux_schnell,ai_generated,animals,flux_schnell_001484,real_001484,coco,two giraffes standing next to each other,1edebec512ebb255445d6e524e0ea6d8eee4045b13b55d115ddf186dcc16fe99
+real/animals_04.png,real,real,animals,real_001485,real_001485,coco,a man riding a bike with two horses on the side of the road,4f9a8b8da7450732af19533366ca989bec01e67e2aece65b02672b6766ceb84d
+flux_schnell/animals_04.png,flux_schnell,ai_generated,animals,flux_schnell_001485,real_001485,coco,a man riding a bike with two horses on the side of the road,ae0e0dc6830d6efd17af7a9aedeebbc00479b0a71a7510337b8fac0904403809
+real/animals_05.png,real,real,animals,real_001487,real_001487,coco,a cat laying in a bathroom sink,9380dfeea3b511863d2681314a57efc0b75cdc64314037c3d76dd2c94c89a0a0
+flux_schnell/animals_05.png,flux_schnell,ai_generated,animals,flux_schnell_001487,real_001487,coco,a cat laying in a bathroom sink,f1c171dfeac1d3a59494d8b53d696c5b9767013f2ac8905eb30753ff7ec34a8a
+real/animals_06.png,real,real,animals,real_001491,real_001491,coco,a cat peeking out of a suitcase on the floor,3b4e3965d07637ee4babf33d5eba71b33ff5204073c6569289007b1b603977bf
+flux_schnell/animals_06.png,flux_schnell,ai_generated,animals,flux_schnell_001491,real_001491,coco,a cat peeking out of a suitcase on the floor,2498c2fc18e22507bb5d5fb7f33615d8d2793ec1a92b2c38b2b44a27c88fa5b7
+real/animals_07.png,real,real,animals,real_001493,real_001493,coco,a group of people standing under a tree next to an elephant,9c9d059f7c3963af4f0e9f84ec36cb0c1a0ead89fa0babf63fdc5b75a095f6b7
+flux_schnell/animals_07.png,flux_schnell,ai_generated,animals,flux_schnell_001493,real_001493,coco,a group of people standing under a tree next to an elephant,3d668390a463f0987bb8129d67e5b734124f2c80064c0bc600bab9dffe941c38
+real/animals_08.png,real,real,animals,real_001494,real_001494,coco,a cat laying on the ground next to a car,94f10e73739f31fd44a6cfe9b812b60d70e7451961e5a92e86d7dcbc37a34059
+flux_schnell/animals_08.png,flux_schnell,ai_generated,animals,flux_schnell_001494,real_001494,coco,a cat laying on the ground next to a car,ed08a8a949e661249d9bea4ab6a58a5eeb13867ab46a2b0ab29c4ca51d96f1b2
+real/animals_09.png,real,real,animals,real_001498,real_001498,coco,a group of people riding horses on a track,8fb70d1e972440a4b34264717f7ac3ab02dd41d22f835f60928813a2ecf4bd45
+flux_schnell/animals_09.png,flux_schnell,ai_generated,animals,flux_schnell_001498,real_001498,coco,a group of people riding horses on a track,73241f4c320909cf8c377259031b0da45aa1353f9480158183b0c5fd25a99807
+real/animals_10.png,real,real,animals,real_007717,real_007717,imagenet,a dog is standing in the grass next to a house,915494791c8cf4ec7a1ad790ff77182ed6386e49deea9866176654d72881b619
+flux_schnell/animals_10.png,flux_schnell,ai_generated,animals,flux_schnell_007717,real_007717,imagenet,a dog is standing in the grass next to a house,3f779374ae08a97019e3730f8eef364acd895c5e073509dab8ab189e74558a4f
+real/food_01.png,real,real,food,real_000865,real_000865,coco,a spoon filled with rice and broccoli,239154e3844ce0d7452f0536c49544ca15f698fcbd4f62a4ad9d5d8630c3e255
+flux_schnell/food_01.png,flux_schnell,ai_generated,food,flux_schnell_000865,real_000865,coco,a spoon filled with rice and broccoli,a8402b9e6216aa15b5250f77164410004f79b5cdbf3f48c412b53cc3482136a7
+real/food_02.png,real,real,food,real_000866,real_000866,coco,a man serving food to a group of people,749f8f5e56adcd0c9c3cc2c249a152ea6ccee7f4f61923fe0f395eac54128d05
+flux_schnell/food_02.png,flux_schnell,ai_generated,food,flux_schnell_000866,real_000866,coco,a man serving food to a group of people,3cdeba91b2f50b342f10929a048a5d759f02b79a63ba0727551a64a78fde523a
+real/food_03.png,real,real,food,real_000874,real_000874,coco,two pizzas on a table,ea7f016cd69d5e0a15f6d86c5b9e94fc67c3e35d13e3a1999a0b717c7c95b2f9
+flux_schnell/food_03.png,flux_schnell,ai_generated,food,flux_schnell_000874,real_000874,coco,two pizzas on a table,99457067be66e56da19c48b22adf5d87ef55a50b8d03eb1b921ad720b7bec774
+real/food_04.png,real,real,food,real_000878,real_000878,coco,a close up of a burger and fries with ketchup,48709adb1a3f8dbc9b05b27b60c730892ab9fcf35093691e168dc4da9a15d6c5
+flux_schnell/food_04.png,flux_schnell,ai_generated,food,flux_schnell_000878,real_000878,coco,a close up of a burger and fries with ketchup,88a62299bde0d4852231a02a161de0bb582a056e93e2a39b26ce081fbd4abac6
+real/food_05.png,real,real,food,real_001010,real_001010,coco,a slice of pizza on a paper plate,21bcb393cbc47abeecee814fa78f796f4af42881c6435e08108bc554fc40dc3f
+flux_schnell/food_05.png,flux_schnell,ai_generated,food,flux_schnell_001010,real_001010,coco,a slice of pizza on a paper plate,c61f09139299ff3b5091aee048c24e46ca75fa18b99ee76682fb3afacb7a5026
+real/food_06.png,real,real,food,real_001024,real_001024,coco,a slice of pizza on a green plate next to a glass of beer,ae94d844a66313c677ae6bda9df4e40145ab005121f228482fb04904386be083
+flux_schnell/food_06.png,flux_schnell,ai_generated,food,flux_schnell_001024,real_001024,coco,a slice of pizza on a green plate next to a glass of beer,da64406fda509d351e52bdd58665e2238c7ed8332324ba522abe1bda68cbfe65
+real/food_07.png,real,real,food,real_001031,real_001031,coco,a woman in a kitchen holding a large pizza,107f2af16bf84a3ab8d4893db60ef60a0c45987fcb963186c15d61a01a1d4686
+flux_schnell/food_07.png,flux_schnell,ai_generated,food,flux_schnell_001031,real_001031,coco,a woman in a kitchen holding a large pizza,c74f523d803fe35724f582f7008913661411cf3bc45d542890f3499e627eceea
+real/food_08.png,real,real,food,real_001034,real_001034,coco,a piece of food on a white plate,3c339e939943aa469bc3fdce08cdbe165afbd1bfbe250e657687d140789a9d86
+flux_schnell/food_08.png,flux_schnell,ai_generated,food,flux_schnell_001034,real_001034,coco,a piece of food on a white plate,bbbb6bf7cf23308efef5c0b57d0704026c278afda48d6a6b21864b879310284e
+real/food_09.png,real,real,food,real_001477,real_001477,coco,a close up of a pizza with tomatoes and feta cheese,27b299b5f2f1e4ac0bec068da01b976eb2fa2335fc83b87dd86ce93d127ce4ee
+flux_schnell/food_09.png,flux_schnell,ai_generated,food,flux_schnell_001477,real_001477,coco,a close up of a pizza with tomatoes and feta cheese,5e635f737bb57c5b300d687ec276338de9462aba362383adca381aeced55389a
+real/food_10.png,real,real,food,real_001492,real_001492,coco,a man and a woman feeding each other donuts,a57f9eb98ade4c1e2a1dfde02304843ba95669dd76e473ee5ee794ae41d4cb26
+flux_schnell/food_10.png,flux_schnell,ai_generated,food,flux_schnell_001492,real_001492,coco,a man and a woman feeding each other donuts,64a43a8afaa44a563f2732e48000ba21bcca58d8454d1567b1440c136100849e
+real/city_01.png,real,real,city,real_000844,real_000844,coco,a black and white photo of people walking down a street in the rain,a90e2128021be1fa249d6b2d59a593d7e2c90c43d44b514463d0351c6fe29400
+flux_schnell/city_01.png,flux_schnell,ai_generated,city,flux_schnell_000844,real_000844,coco,a black and white photo of people walking down a street in the rain,f0346b0b96270ab041856b64f1de8fc1e97bfabbbd3777ca899c9d65c645b7c7
+real/city_02.png,real,real,city,real_000846,real_000846,coco,a white truck driving down a road with trees in the background,5827a030f06606c47cd7d6216b40d455a3514bfd366298c2b4ee9a080a058986
+flux_schnell/city_02.png,flux_schnell,ai_generated,city,flux_schnell_000846,real_000846,coco,a white truck driving down a road with trees in the background,703a12d457ac698953276d8b04f047eaf7fd07c90af26f43dd78c3488505d580
+real/city_03.png,real,real,city,real_000858,real_000858,coco,a red and white boat on the water in front of a tall building,ee37e3406f1b291da91cff62458d1edf77cb891f896f5843143f8206347af012
+flux_schnell/city_03.png,flux_schnell,ai_generated,city,flux_schnell_000858,real_000858,coco,a red and white boat on the water in front of a tall building,3a022a5b42225a13028cc0d500f528372f26e3ca9f9b0f4f483daad3bf345697
+real/city_04.png,real,real,city,real_000863,real_000863,coco,a group of people walking down the street with umbrellas,3df61bcaeec5aae403035e132279361b1c60b7f1d9f30f954829b0768aa1b6c1
+flux_schnell/city_04.png,flux_schnell,ai_generated,city,flux_schnell_000863,real_000863,coco,a group of people walking down the street with umbrellas,f7492125b4fe8feef5480996c1891e7dd48a3a60fb398315fdc631d5599d9e42
+real/city_05.png,real,real,city,real_000868,real_000868,coco,a bus is parked on the side of the road,80cb9d486d6bdb60c12776590b38271152948a7a93bb72a7a04e3cc1821c9ee2
+flux_schnell/city_05.png,flux_schnell,ai_generated,city,flux_schnell_000868,real_000868,coco,a bus is parked on the side of the road,723f62184277972ae902d8ed44568835d0da0716362a526fefbcea04106f9e7b
+real/city_06.png,real,real,city,real_000871,real_000871,coco,a parking meter on the side of the road,72f5583c681952f54fa51a18324dc7948b92b5c4854fa5475534d0498714304c
+flux_schnell/city_06.png,flux_schnell,ai_generated,city,flux_schnell_000871,real_000871,coco,a parking meter on the side of the road,bcd33e598465822724701a3a39f7e101000ea3d29276c7b192f7b5cc8e82496b
+real/city_07.png,real,real,city,real_001468,real_001468,coco,a train pulling into a station with people on the platform,b15b616b4bb45006d4b6572f0ccc13a5f6aea9b62da06b7a902cc91c07b8e2e1
+flux_schnell/city_07.png,flux_schnell,ai_generated,city,flux_schnell_001468,real_001468,coco,a train pulling into a station with people on the platform,9b9c6ec8312c3ca88f8477847fe012b8ed92117b4fdf8b44dbf0db56582abc82
+real/city_08.png,real,real,city,real_001470,real_001470,coco,a yellow and black train on the tracks,f8f460a57c895e28c228289256674d9619e3dbfdbe52c377c9b9e4106942a84c
+flux_schnell/city_08.png,flux_schnell,ai_generated,city,flux_schnell_001470,real_001470,coco,a yellow and black train on the tracks,1a287b9d9d48a1a0c926776a29f2b7d4f64a3c2b6a2ae33e9c95b0b34d4b4d89
+real/city_09.png,real,real,city,real_001471,real_001471,coco,a group of people in a bus with an umbrella,9f15be9a50ece9c564daae7cfee34e79c7f12c6e6150fc596cf77d6886ea0d6a
+flux_schnell/city_09.png,flux_schnell,ai_generated,city,flux_schnell_001471,real_001471,coco,a group of people in a bus with an umbrella,ab7b59201175d8599c9c3e161efcdc92d1893cbeb562b90694a3252eab7fb12a
+real/city_10.png,real,real,city,real_001476,real_001476,coco,a blue train on a bridge over a lush green valley,67a46480a92424bb0bf3d6e15dba331a41dbe8466193fbffaedbb1a872379df1
+flux_schnell/city_10.png,flux_schnell,ai_generated,city,flux_schnell_001476,real_001476,coco,a blue train on a bridge over a lush green valley,dc9b95c35cea9ea297727e2cdb0e7d3c07ee4f4c1b6b6ac2f8206de9308bfd8f
+real/nature_01.png,real,real,nature,real_000845,real_000845,coco,a man on skis in the snow,5d4d9e66922b5d46fe0ea2e644901950a79a51dcb5f7fd6ba562a4874762eed7
+flux_schnell/nature_01.png,flux_schnell,ai_generated,nature,flux_schnell_000845,real_000845,coco,a man on skis in the snow,f2a0ded95ff1dd0ee997da674190e93956fb3f450ed82c46da3b972e789769fd
+real/nature_02.png,real,real,nature,real_000854,real_000854,coco,a group of airplanes flying over a mountain range,8ff2fb0d92d1d7ceee55723ac77098d2ff77f0947ffb4cad35f2dd97308bafca
+flux_schnell/nature_02.png,flux_schnell,ai_generated,nature,flux_schnell_000854,real_000854,coco,a group of airplanes flying over a mountain range,aea15aa77dfd52d0cf7c2e60b8e9b520a2cc659c7e47bf6cd0ece17391493233
+real/nature_03.png,real,real,nature,real_000855,real_000855,coco,a couple of people on surfboards in the ocean,6fb6505c6a35cd101bc6f55596923a5f945c055cf263f9579cd8cdb85dd4cab7
+flux_schnell/nature_03.png,flux_schnell,ai_generated,nature,flux_schnell_000855,real_000855,coco,a couple of people on surfboards in the ocean,c49ec482babf2aae39fd1632514f13bba979772be082af4652a5d7051a68cdaa
+real/nature_04.png,real,real,nature,real_000860,real_000860,coco,a red bench sitting in the snow next to a row of yellow trees,307a0ffd0df7a6ab5790e42088b1a71cbf65136db1b6556d9ed1e93982401430
+flux_schnell/nature_04.png,flux_schnell,ai_generated,nature,flux_schnell_000860,real_000860,coco,a red bench sitting in the snow next to a row of yellow trees,c79adf377b80d54b30565822db07c25ee5a0456caaca558c938900f93f9ee741
+real/nature_05.png,real,real,nature,real_000881,real_000881,coco,a man flying a kite in a park,6bc4c28ba11c38e04c90c8769bd71720d8705e584f657166272bb6b33801235f
+flux_schnell/nature_05.png,flux_schnell,ai_generated,nature,flux_schnell_000881,real_000881,coco,a man flying a kite in a park,c7b58d96b1a0444c35e2bc91973f9a77199790d88e5fa38a5935deb06faba643
+real/nature_06.png,real,real,nature,real_000999,real_000999,coco,an older man cross country skiing in the snow,5a5928dd30da0c3cd382096285214076c4fada73306df980ac910a813a13a40f
+flux_schnell/nature_06.png,flux_schnell,ai_generated,nature,flux_schnell_000999,real_000999,coco,an older man cross country skiing in the snow,a8cedd604c8c8709a19378037dd90792fe8a1e20c40985da9dc87d3a343f4865
+real/nature_07.png,real,real,nature,real_001011,real_001011,coco,a man flying a kite in a park,0a45e2247b9a38d2fa9e1dad4967e0192821eef61f2eef682d93deb0af8ec2c3
+flux_schnell/nature_07.png,flux_schnell,ai_generated,nature,flux_schnell_001011,real_001011,coco,a man flying a kite in a park,4adf783c6f516f5efbdf04e4707ea6e28e6e026c1e7f65c1eb6596c69ba336dd
+real/nature_08.png,real,real,nature,real_001020,real_001020,coco,a man in a wet suit riding a wave on a surfboard,085c98b6c1bdfd3cc38e51a4a0558a36eb22f5e29b3bdaafa011f1876292a00c
+flux_schnell/nature_08.png,flux_schnell,ai_generated,nature,flux_schnell_001020,real_001020,coco,a man in a wet suit riding a wave on a surfboard,3de5e4140d101fbe958b8b641e4ea1b0250c1bc1e5df097bd94cefa157482c27
+real/nature_09.png,real,real,nature,real_001030,real_001030,coco,a person riding skis down a snow covered slope,67ada8579112c89fdef73165e9d2a39359ec7e49aa641853bf98701fd2acee00
+flux_schnell/nature_09.png,flux_schnell,ai_generated,nature,flux_schnell_001030,real_001030,coco,a person riding skis down a snow covered slope,0db1b850e4af9ae2cf4f60d3ffaf1362eaa2c9efe095551d897a7742972def5d
+real/nature_10.png,real,real,nature,real_001478,real_001478,coco,a man riding a surfboard down a river,f8d87a86aa36cc36e2500f0ab3a20f07dd1e48f65939433fba2fca9d60fad899
+flux_schnell/nature_10.png,flux_schnell,ai_generated,nature,flux_schnell_001478,real_001478,coco,a man riding a surfboard down a river,16ed5b80887b87b41ac3c215ed2d95ae625c405655981609938d65dfcfe1c57e
+real/people_01.png,real,real,people,real_000847,real_000847,coco,a young boy riding a skateboard,2a6456d0ad48e9ca18547e3a87fd93a2f3b9591699160cba51afde3a15e927ac
+flux_schnell/people_01.png,flux_schnell,ai_generated,people,flux_schnell_000847,real_000847,coco,a young boy riding a skateboard,db834bf71c18278c385392a444b0247c216626f7b95e177a4c108c073aec1bde
+real/people_02.png,real,real,people,real_000848,real_000848,coco,a young girl holding a tennis racket in front of a windmill,70058529e3b9896fbf29775679497146cd0d06db1675880334ebb932fa610dd8
+flux_schnell/people_02.png,flux_schnell,ai_generated,people,flux_schnell_000848,real_000848,coco,a young girl holding a tennis racket in front of a windmill,1e09a390e983da1a3a430b0dba3b86a3f5296b877709f76e53a18f31d03fdfa1
+real/people_03.png,real,real,people,real_000850,real_000850,coco,a woman in a rope bodysuit sitting on a bed,3bd7f5ace67abccd081c42bbf3c10a1f4295d6e7f8c85c906b898113927b351a
+flux_schnell/people_03.png,flux_schnell,ai_generated,people,flux_schnell_000850,real_000850,coco,a woman in a rope bodysuit sitting on a bed,e517d9471015e6aac74f314fffbed1d251b42d73e59a40975087bf453dce20ce
+real/people_04.png,real,real,people,real_000851,real_000851,coco,a baseball player reaching to catch a ball,611bb1b50d2952090bf5777abaff6ce438b2cdd20736bbce2df116866c8bc4ef
+flux_schnell/people_04.png,flux_schnell,ai_generated,people,flux_schnell_000851,real_000851,coco,a baseball player reaching to catch a ball,23a3f4086628550f31495a00a8d041df9143d1996f867e2bc72c560954980664
+real/people_05.png,real,real,people,real_000857,real_000857,coco,two people on snowboards,67202f0ade95861b980537fb2c78b1795f557bdfa296238f7340377bca629ba9
+flux_schnell/people_05.png,flux_schnell,ai_generated,people,flux_schnell_000857,real_000857,coco,two people on snowboards,df55d0af1747c7b16455bb5cb76adc07e81bee1e756bd10cc8f4e32e7d7deddf
+real/people_06.png,real,real,people,real_000859,real_000859,coco,a child sitting at a kitchen counter using a laptop computer,e83d64e9aeba928110b097c889971a1e875847a5965a11c4044f32398b2001ea
+flux_schnell/people_06.png,flux_schnell,ai_generated,people,flux_schnell_000859,real_000859,coco,a child sitting at a kitchen counter using a laptop computer,e227a10bdbd7bc06abc7e51716d166f3b7c76bb82bb98542b8cd6821646df7f8
+real/people_07.png,real,real,people,real_000864,real_000864,coco,a man sitting at a table in a dining room,b03fbe6a2d61410479318ee2f0812c721b62011d1364f5450a6d897db6e33304
+flux_schnell/people_07.png,flux_schnell,ai_generated,people,flux_schnell_000864,real_000864,coco,a man sitting at a table in a dining room,084abcab6b402aee2510d13ba9e35711646d251f98f63182627735b8bf4015fd
+real/people_08.png,real,real,people,real_000867,real_000867,coco,a woman playing tennis in front of a large crowd,9f847b0b9499a0ee809f4b5874deadf22d8b274e0b5165a280c9e9244101d409
+flux_schnell/people_08.png,flux_schnell,ai_generated,people,flux_schnell_000867,real_000867,coco,a woman playing tennis in front of a large crowd,decfa0236ff89decde737bed802644636690e73d971dfffdc3c728d6fd4c70a7
+real/people_09.png,real,real,people,real_000869,real_000869,coco,a woman smiles as she flies a kite in the sky,57ac72cfbfedca5f450e1da17270477bea25d886162921e80b887db66f33559f
+flux_schnell/people_09.png,flux_schnell,ai_generated,people,flux_schnell_000869,real_000869,coco,a woman smiles as she flies a kite in the sky,59eb599dbe0a486ed9761c07216e9828a96f6393795b1f4901af28fd632a4c4c
+real/people_10.png,real,real,people,real_000870,real_000870,coco,a couple of kids sitting on a stage in front of a bunch of balloons,b1a28444a78f99e271f8f5faf157b936d04ca483fb099aaf595ae245668db122
+flux_schnell/people_10.png,flux_schnell,ai_generated,people,flux_schnell_000870,real_000870,coco,a couple of kids sitting on a stage in front of a bunch of balloons,d2de43c921aab9031f98ec7543404bfc43f6ed349f46ffadd555002e9e6c1946

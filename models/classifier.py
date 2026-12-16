@@ -36,12 +36,13 @@ def build_classifier(
     num_classes: int = 2,
     freeze_backbone: bool = True,
     dropout: float = 0.3,
+    pretrained: bool = True,
 ) -> nn.Module:
     """Loads a pretrained torchvision model and replaces its head for binary classification."""
     name = model_name.lower()
 
     if name == "resnet18":
-        model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
+        model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT if pretrained else None)
         if freeze_backbone:
             for param in model.parameters():
                 param.requires_grad = False
@@ -52,7 +53,7 @@ def build_classifier(
         )
 
     elif name == "resnet50":
-        model = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)
+        model = models.resnet50(weights=models.ResNet50_Weights.DEFAULT if pretrained else None)
         if freeze_backbone:
             for param in model.parameters():
                 param.requires_grad = False
@@ -63,7 +64,7 @@ def build_classifier(
         )
 
     elif name == "mobilenet_v2":
-        model = models.mobilenet_v2(weights=models.MobileNet_V2_Weights.DEFAULT)
+        model = models.mobilenet_v2(weights=models.MobileNet_V2_Weights.DEFAULT if pretrained else None)
         if freeze_backbone:
             for param in model.parameters():
                 param.requires_grad = False
@@ -74,7 +75,7 @@ def build_classifier(
         )
 
     elif name == "efficientnet_b0":
-        model = models.efficientnet_b0(weights=models.EfficientNet_B0_Weights.DEFAULT)
+        model = models.efficientnet_b0(weights=models.EfficientNet_B0_Weights.DEFAULT if pretrained else None)
         if freeze_backbone:
             for param in model.parameters():
                 param.requires_grad = False
