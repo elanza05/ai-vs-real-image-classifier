@@ -2,10 +2,13 @@
 
 A team project for **CS470 (Artificial Intelligence)** building and evaluating a binary image classifier (`real` vs. `ai_generated`) using PyTorch and transfer learning across four pretrained `torchvision` architectures (**ResNet18**, **ResNet50**, **MobileNetV2**, and **EfficientNet-B0**).
 
-## Authors
-- **Evan Lanza** — Core data pipeline, model builder, training/evaluation pipeline, combined plotting, and repository refactoring/documentation
-- **Walid ELMellouki** — OOD dataset preparation, OOD evaluation scripts, and `pretrained` flag in `models/classifier.py`
-- **Syed** — Degradation robustness evaluation script
+## Authors & Contributions
+- **Evan Lanza** — Led the overall project, including repository architecture and setup, the core data and model-building pipelines (`src/dataset.py`, `models/classifier.py`, `scripts/download_data.py`, `scripts/make_splits.py`, `scripts/train.py`, and `scripts/combine_plots.py`), execution of the full 16-run in-distribution training matrix across all four architectures, final integration and refactoring of all evaluation scripts into a reproducible repository layout, the full written report, documentation, and `README` files.
+- **Walid ELMellouki** — Developed and executed the out-of-distribution (OOD) dataset preparation and cross-generator evaluation pipeline (`scripts/prepare_ood.py`, `scripts/evaluate_ood.py`, and `scripts/check_outputs.py`) and added the `pretrained` flag to `models/classifier.py`.
+- **Syed H. Kazmi** — Developed and executed the 10-condition image degradation stress-testing pipeline (`scripts/evaluate_degradation.py`) and generated the corresponding robustness metrics and plots.
+
+## Final Report
+The complete IEEE-style project report is included directly in this repository: **[AI_vs_Real_Image_Classification_Report.pdf](AI_vs_Real_Image_Classification_Report.pdf)**.
 
 ## Dataset Attribution & Licensing
 This repository does **not** redistribute raw images or trained model weights. Users download datasets directly from their original sources and are responsible for complying with each source's license and terms of use:
