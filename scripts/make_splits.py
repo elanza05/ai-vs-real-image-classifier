@@ -1,8 +1,23 @@
+"""
+==============================================================================
+CS470 - AI vs. Real Image Classifier | Stratified Split Builder (scripts/make_splits.py)
+==============================================================================
+Author / Edited by: Evan Lanza
+
+What this file does:
+    Walks the raw Kaggle image folders in `../dataset/raw/`, builds a
+    deterministic 70/15/15 stratified train/val/test split (seed=42) grouped
+    by both label and semantic category, copies the images into
+    `../dataset/splits/<split>/<label>/`, and writes `metadata.csv`.
+==============================================================================
+"""
+
 from pathlib import Path
 import shutil
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
+# Resolve repository and sibling dataset paths plus split configuration
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 DATASET_DIR = REPO_ROOT.parent / "dataset"
@@ -14,6 +29,7 @@ IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 RANDOM_SEED = 42
 
 
+# Scan raw class/category directories and build a DataFrame with unique filenames
 def collect_images(raw_root: Path) -> pd.DataFrame:
     class_map = {
         "Ai_generated_dataset": "ai_generated",
@@ -51,6 +67,7 @@ def collect_images(raw_root: Path) -> pd.DataFrame:
     return df
 
 
+# Perform two-step stratified split, copy images into split folders, and export metadata.csv
 def make_splits(
     train_ratio: float = 0.70,
     val_ratio: float = 0.15,
@@ -90,6 +107,7 @@ def make_splits(
         "test": test_df.copy(),
     }
 
+    # Copy images into train/val/test folders and record metadata rows
     metadata_rows = []
     for split_name, split_df in split_frames.items():
         for _, row in split_df.iterrows():
@@ -120,5 +138,6 @@ def make_splits(
     print(f"\nSaved metadata to: {meta_path}")
 
 
+# Entry point when run directly from the command line
 if __name__ == "__main__":
     make_splits()

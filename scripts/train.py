@@ -2,6 +2,8 @@
 ==============================================================================
 CS470 - AI vs. Real Image Classifier | Training & Evaluation (scripts/train.py)
 ==============================================================================
+Author / Edited by: Evan Lanza
+
 What this file does:
     Trains any architecture from `models/classifier.py` using the shared
     DataLoaders in `src/dataset.py`, accounts for the ~3:1 class imbalance via
@@ -43,10 +45,12 @@ from tqdm import tqdm
 from models.classifier import build_classifier
 from src.dataset import DEFAULT_SPLITS_DIR, create_dataloaders
 
+# Resolve repository root and default outputs directory
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs"
 
 
+# Auto-select CUDA GPU, Apple Silicon MPS, or CPU
 def get_device() -> torch.device:
     """Selects CUDA, Apple Silicon MPS, or CPU automatically."""
     if torch.cuda.is_available():
@@ -56,6 +60,7 @@ def get_device() -> torch.device:
     return torch.device("cpu")
 
 
+# Fix PyTorch and NumPy random seeds for reproducible runs
 def set_seed(seed: int = 42) -> None:
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -63,6 +68,7 @@ def set_seed(seed: int = 42) -> None:
         torch.cuda.manual_seed_all(seed)
 
 
+# Calculate inverse-frequency class weights from the training split metadata
 def compute_class_weights(splits_dir: Path, device: torch.device) -> torch.Tensor:
     """Computes inverse-frequency class weights from the train split (~3:1 imbalance)."""
     df = pd.read_csv(splits_dir / "metadata.csv")
@@ -79,6 +85,7 @@ def compute_class_weights(splits_dir: Path, device: torch.device) -> torch.Tenso
     return weights
 
 
+# Execute one full training or evaluation pass and compute classification metrics
 def run_epoch(model, loader, criterion, optimizer, device, is_train: bool):
     """Runs one full pass over a DataLoader and returns loss + predictions."""
     model.train() if is_train else model.eval()
@@ -130,6 +137,7 @@ def run_epoch(model, loader, criterion, optimizer, device, is_train: bool):
     return metrics, y_true, y_pred, y_prob, all_cats
 
 
+# Plot side-by-side training/validation loss and Macro F1 curves
 def save_training_curves(history_df: pd.DataFrame, out_dir: Path, model_name: str, unfreeze_epoch: int | None):
     """Saves Loss vs. Epochs and Macro F1 vs. Epochs side by side."""
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
@@ -162,6 +170,7 @@ def save_training_curves(history_df: pd.DataFrame, out_dir: Path, model_name: st
     plt.close()
 
 
+# Generate and save the normalized test-set confusion matrix heatmap
 def save_confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray, out_dir: Path, model_name: str):
     """Saves a test-set confusion matrix showing both raw counts and row percentages."""
     cm = confusion_matrix(y_true, y_pred)
@@ -191,6 +200,7 @@ def save_confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray, out_dir: Path,
     plt.close()
 
 
+# Export per-category test Accuracy and Macro F1 as CSV and grouped bar chart
 def save_category_breakdown(y_true: np.ndarray, y_pred: np.ndarray, categories: list[str], out_dir: Path, model_name: str):
     """Saves per-category Macro F1 and Accuracy bar chart on the test set."""
     df_eval = pd.DataFrame({"y_true": y_true, "y_pred": y_pred, "category": categories})
@@ -219,6 +229,7 @@ def save_category_breakdown(y_true: np.ndarray, y_pred: np.ndarray, categories: 
     plt.close()
 
 
+# CLI entry point: parse arguments, run training stages, save best checkpoint and test artifacts
 def main():
     parser = argparse.ArgumentParser(description="Train and evaluate an AI vs. Real image classifier.")
     parser.add_argument("--model", type=str, default="resnet18", choices=["resnet18", "resnet50", "mobilenet_v2", "efficientnet_b0"])
@@ -243,12 +254,14 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"Saving artifacts to: {out_dir}")
 
+    # Load train, validation, and test DataLoaders
     train_loader, val_loader, test_loader = create_dataloaders(
         splits_dir=DEFAULT_SPLITS_DIR,
         batch_size=args.batch_size,
         num_workers=0,
     )
 
+    # Build model backbone (frozen initially), loss function, and AdamW optimizer
     model = build_classifier(
         model_name=args.model,
         num_classes=2,
@@ -266,6 +279,7 @@ def main():
     total_epochs = args.epochs + args.unfreeze_epochs
     unfreeze_epoch_marker = args.epochs + 1 if args.unfreeze_epochs > 0 else None
 
+    # Main training loop across Stage 1 (frozen) and optional Stage 2 (unfrozen fine-tuning)
     for epoch in range(1, total_epochs + 1):
         # Transition to Stage 2 fine-tuning if requested
         if args.unfreeze_epochs > 0 and epoch == args.epochs + 1:
