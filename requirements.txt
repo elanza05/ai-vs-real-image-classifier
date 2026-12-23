@@ -1,6 +1,8 @@
 # ==============================================================================
 # CS470 - AI vs. Real Image Classifier Requirements
 # ==============================================================================
+# Author / Edited by: Evan Lanza
+#
 # BEFORE INSTALLING:
 # 1. Open your terminal and activate your active Miniconda environment:
 #      conda activate ai
@@ -31,5 +33,9 @@ scikit-learn>=1.0.0
 matplotlib>=3.5.0
 seaborn>=0.11.0
 
-#Kaggle dataset
+# Kaggle Dataset (used by scripts/download_data.py)
 kagglehub>=0.3.0
+
+# Hugging Face & Parquet (used by scripts/prepare_ood.py)
+huggingface-hub>=0.20.0
+pyarrow>=14.0.0
