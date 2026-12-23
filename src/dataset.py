@@ -1,3 +1,15 @@
+"""
+src/dataset.py
+--------------
+PyTorch dataset and DataLoader pipeline for the AI vs. Real Image Classifier.
+Reads the pre-generated stratified splits from ../dataset/splits/metadata.csv,
+loads images on demand with PIL, applies ImageNet normalization (plus optional
+data augmentation for training), and returns (image, label, category) batches
+for training, validation, and testing.
+
+Author / Edited by: Evan Lanza
+"""
+
 from pathlib import Path
 import pandas as pd
 from PIL import Image
@@ -5,6 +17,7 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms
 
+# Resolve repository paths and default split directory
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 DEFAULT_SPLITS_DIR = REPO_ROOT.parent / "dataset" / "splits"
@@ -13,12 +26,14 @@ DEFAULT_SPLITS_DIR = REPO_ROOT.parent / "dataset" / "splits"
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
 
+# Binary class mapping used across all training and evaluation scripts
 LABEL_TO_IDX = {
     "real": 0,
     "ai_generated": 1,
 }
 
 
+# Build separate image transform pipelines for training (augmented) and eval (clean)
 def get_transforms(image_size: int = 224):
     """Returns (train_transform, eval_transform) for pretrained torchvision models."""
     train_transform = transforms.Compose([
@@ -39,6 +54,7 @@ def get_transforms(image_size: int = 224):
     return train_transform, eval_transform
 
 
+# Custom PyTorch Dataset that loads split images and metadata rows on demand
 class AIvsRealDataset(Dataset):
     def __init__(self, splits_dir: Path, split: str, transform=None):
         self.splits_dir = Path(splits_dir)
@@ -72,6 +88,7 @@ class AIvsRealDataset(Dataset):
         return image, label, category
 
 
+# Factory function to instantiate train, validation, and test DataLoaders
 def create_dataloaders(
     splits_dir: Path = DEFAULT_SPLITS_DIR,
     batch_size: int = 32,
@@ -106,6 +123,7 @@ def create_dataloaders(
     return train_loader, val_loader, test_loader
 
 
+# Quick standalone sanity check to verify batch shapes and sample metadata
 if __name__ == "__main__":
     train_loader, val_loader, test_loader = create_dataloaders(batch_size=16)
     images, labels, categories = next(iter(train_loader))
