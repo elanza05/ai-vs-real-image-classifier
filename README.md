@@ -7,6 +7,12 @@ A team project for **CS470 (Artificial Intelligence)** building and evaluating a
 - **Walid ELMellouki** — OOD dataset preparation, OOD evaluation scripts, and `pretrained` flag in `models/classifier.py`
 - **Syed** — Degradation robustness evaluation script
 
+## Dataset Attribution & Licensing
+This repository does **not** redistribute raw images or trained model weights. Users download datasets directly from their original sources and are responsible for complying with each source's license and terms of use:
+
+* **In-Distribution Dataset:** R. Ghai, “AI vs. Real Images Dataset,” Kaggle, distributed under **CC BY-NC-SA 4.0**. Accessed: Dec. 22, 2026. [Online]. Available: https://www.kaggle.com/datasets/rhythmghai/ai-vs-real-images-dataset
+* **Out-of-Distribution (OOD) Dataset:** Shanmuk4622, “ai-detection-dataset-v2,” Hugging Face. Accessed: Dec. 22, 2026. [Online]. Available: https://huggingface.co/datasets/Shanmuk4622/ai-detection-dataset-v2 (Real COCO/ImageNet photos paired with FLUX.1-schnell synthetic images; used for non-commercial academic research. See the Hugging Face dataset card and underlying source terms for licensing details.)
+
 ## Dataset Overview
 - **Source (In-Distribution):** Kaggle dataset (`rhythmghai/ai-vs-real-images-dataset`), consisting of **995 total images** (**745 `real`**, **250 `ai_generated`**, ~3:1 class imbalance) across **5 categories** (`animals`, `city`, `food`, `nature`, `people`).
 - **Source (Out-of-Distribution):** 100 paired images (50 real photographs and 50 FLUX.1-schnell synthetic images, 10 pairs per category, `seed=42`) sampled from Hugging Face (`Shanmuk4622/ai-detection-dataset-v2`) via `scripts/prepare_ood.py`.
