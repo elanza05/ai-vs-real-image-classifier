@@ -1,8 +1,49 @@
-"""CS470: sample real/FLUX.1-schnell pairs before seeing any classifier results."""
-import csv, hashlib, io, random, re, tempfile, zipfile
+"""
+==============================================================================
+CS470 - AI vs. Real Image Classifier | OOD Dataset Preparation (scripts/prepare_ood.py)
+==============================================================================
+Author: Walid ELMellouki
+Edited: Evan Lanza
+
+What this file does:
+    Downloads and samples 50 paired real photographs and FLUX.1-schnell
+    synthetic images (10 pairs per semantic category: animals, food, city,
+    nature, people) from the Hugging Face dataset
+    `Shanmuk4622/ai-detection-dataset-v2` using a fixed seed (42), resizes
+    each image to 224x224 RGB bilinearly, checks for duplicate pixel hashes,
+    and exports the dataset (`real/`, `flux_schnell/`, `metadata.csv`,
+    `source.txt`, and `preview.jpg`).
+
+Note on edits:
+    Refactored `main()` from writing to `~/Downloads/dataset/ood` and
+    creating `~/Downloads/CS470_review.zip` to use repo-relative paths:
+    saves the OOD image dataset to `../dataset/ood/` and copies the review
+    artifacts (`metadata.csv`, `source.txt`, `preview.jpg`) directly into
+    `outputs/ood_results/` for GitHub reproducibility. All edited sections
+    are marked below.
+==============================================================================
+"""
+
+# === EDITED: Removed unused `zipfile` import and added `shutil` ===
+import csv
+import hashlib
+import io
+import random
+import re
+import shutil
+import tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw
+# === END EDITED ===
 
+# === EDITED: Added repo-relative paths for ../dataset/ood and outputs/ood_results ===
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_DATASET_DIR = REPO_ROOT.parent / "dataset"
+DEFAULT_OOD_DIR = DEFAULT_DATASET_DIR / "ood"
+DEFAULT_REVIEW_DIR = REPO_ROOT / "outputs" / "ood_results"
+# === END EDITED ===
+
+# Hugging Face dataset repository and keyword lists for caption-based category matching
 REPO = 'Shanmuk4622/ai-detection-dataset-v2'
 KEYS = {
     'animals':'dog puppy cat kitten bear horse zebra giraffe elephant cow sheep bird duck monkey panda tiger lion deer fox rabbit goat penguin fish butterfly squirrel owl leopard frog turtle snake lizard wolf insect parrot eagle seal dolphin shark rooster chicken eagle',
@@ -11,11 +52,16 @@ KEYS = {
     'nature':'mountain forest beach ocean lake river waterfall landscape tree flower sunset valley pond hill park garden rock cliff coast desert meadow island wave woodland jungle waterfall stream canyon glacier sea snow waterfall',
     'people':'man woman boy girl child person people crowd player kid men women couple baby skier surfer rider gentleman lady'
 }
+
+
+# Assign a semantic category based on the first keyword match in the image prompt
 def category(prompt):
     for cat, words in KEYS.items():
         if re.search(r'\b(?:'+'|'.join(words.split())+r')s?\b',prompt.lower()):
             return cat
 
+
+# Query Hugging Face Hub for parquet shards and return a streaming batch reader
 def fetch():
     import pyarrow.parquet as pq
     from huggingface_hub import HfApi, hf_hub_download
@@ -35,6 +81,8 @@ def fetch():
             yield from batch.to_pylist()
     return info.sha, ai, real, read
 
+
+# Decode raw image bytes into RGB, validate minimum resolution, and resize to 224x224 bilinearly
 def decode(row):
     data=row['image']
     if isinstance(data,dict):
@@ -45,6 +93,8 @@ def decode(row):
             raise ValueError('Unexpectedly small source image')
         return im.resize((224,224), Image.Resampling.BILINEAR)
 
+
+# Sample 10 matched real/FLUX.1-schnell pairs per category with seed=42 and SHA-256 deduplication
 def collect(ai, real, read, work):
     # Keep a bounded number of candidates. Read the source in a fixed order.
     rnd=random.Random(42)
@@ -95,6 +145,8 @@ def collect(ai, real, read, work):
             return selected
     raise ValueError('Insufficient matched pairs. Send the category counts.')
 
+
+# Save real/ and flux_schnell/ PNGs, metadata.csv, source.txt, and contact-sheet preview.jpg
 def export(selected,rev,folder):
     for g in ['real','flux_schnell']:
         (folder/g).mkdir(parents=True)
@@ -120,25 +172,30 @@ def export(selected,rev,folder):
     (folder/'source.txt').write_text(f'https://huggingface.co/datasets/{REPO}/tree/{rev}\nNon-commercial research. See source terms for underlying photos. Real COCO/ImageNet photos paired with FLUX.1-schnell from shared captions. RGB resized to 224 square, bilinear. Caption-based convenience sample with seed 42. Original project overlap unverified.\n')
     board.save(folder/'preview.jpg',quality=92)
 
+
+# Entry point: build ../dataset/ood/ and copy review files directly into outputs/ood_results/
+# === EDITED: Replaced ~/Downloads and CS470_review.zip with repo-relative paths ===
 def main():
-    downloads=Path.home()/'Downloads'
-    root=downloads/'dataset'
-    root.mkdir(exist_ok=True)
-    dest=root/'ood'
-    review=downloads/'CS470_review.zip'
-    if dest.exists() or review.exists():
-        raise SystemExit('Existing ood or CS470_review.zip found. Stopping to preserve it.')
-    rev,ai,real,read=fetch()
+    root = DEFAULT_DATASET_DIR
+    root.mkdir(parents=True, exist_ok=True)
+    dest = DEFAULT_OOD_DIR
+    review_dir = DEFAULT_REVIEW_DIR
+    if dest.exists():
+        raise SystemExit(f'Existing ood directory found at {dest}. Stopping to preserve it.')
+    rev, ai, real, read = fetch()
     with tempfile.TemporaryDirectory(dir=root) as temp:
-        work=Path(temp)
-        selected=collect(ai,real,read,work)
-        export(selected,rev,work/'ood')
+        work = Path(temp)
+        selected = collect(ai, real, read, work)
+        export(selected, rev, work/'ood')
         (work/'ood').rename(dest)
-    with zipfile.ZipFile(review,'x',zipfile.ZIP_DEFLATED) as z:
-        for name in ['metadata.csv','source.txt','preview.jpg']:
-            z.write(dest/name,name)
+    review_dir.mkdir(parents=True, exist_ok=True)
+    for name in ['metadata.csv', 'source.txt', 'preview.jpg']:
+        shutil.copy2(dest/name, review_dir/name)
     print('Ready for review: 50 real + 50 FLUX images')
-    print(review)
+    print('Dataset saved to:', dest)
+    print('Review files copied to:', review_dir)
+# === END EDITED ===
+
 
 if __name__=='__main__':
     main()

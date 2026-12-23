@@ -1,9 +1,27 @@
-"""Evaluate image-quality robustness on the held-out original test split.
-
-Place this file at scripts/evaluate_degradation.py in the team repository.
-Run from the repository root with python -m scripts.evaluate_degradation.
-No model training or permanent degraded image files are required.
 """
+==============================================================================
+CS470 - AI vs. Real Image Classifier | Degradation Robustness Evaluation (scripts/evaluate_degradation.py)
+==============================================================================
+Author: Syed H. Kazmi
+Edited: Evan Lanza
+
+What this file does:
+    Evaluates all 16 trained checkpoints (4 architectures x 2 stages x 2 loss
+    settings, seed=42) on the held-out 150-image original test split across
+    10 image-quality conditions: clean original, JPEG compression (Q=90, 60,
+    30), Gaussian blur (r=1, 2, 4 px), and downscale-upscale resolution
+    reduction (112, 56, 28 px) applied after 224x224 resizing and before
+    ImageNet normalization. Exports `experiment_config.json`,
+    `summary_metrics.csv`, `per_image_predictions.csv.gz`, and 4 robustness
+    line-plot grids to `outputs/degradation_results/`.
+
+Note on edits:
+    Refactored from the original zip-based workflow (reading checkpoints from
+    an `outputs.zip` archive) to read directly from the unzipped `outputs/`
+    directory for GitHub reproducibility. All edited sections are marked below.
+==============================================================================
+"""
+
 import argparse
 import hashlib
 import io
@@ -12,8 +30,9 @@ import platform
 import re
 import subprocess
 import time
-import zipfile
+# === EDITED: Removed unused `zipfile` import ===
 from pathlib import Path
+# === END EDITED ===
 
 import numpy as np
 import pandas as pd
@@ -22,11 +41,15 @@ from PIL import Image, ImageFilter
 import torch
 import torchvision
 from torchvision import transforms
-from check_outputs import index, baseline, RUNS
+
+# === EDITED: Updated import path to `scripts.check_outputs` ===
+from scripts.check_outputs import index, baseline, RUNS
+# === END EDITED ===
 from models.classifier import build_classifier
 from src.dataset import DEFAULT_SPLITS_DIR, get_transforms, LABEL_TO_IDX
 from scripts.evaluate_ood import summarize
 
+# 10 progressive evaluation conditions: (condition_name, kind, severity_value)
 CONDITIONS = [
     ("original", "original", None),
     ("jpeg_q90", "jpeg", 90),
@@ -41,6 +64,7 @@ CONDITIONS = [
 ]
 
 
+# Apply a single isolated degradation to a 224x224 RGB PIL image
 def degrade(image, kind, value):
     """Image is already the model's canonical 224x224 RGB input."""
     if kind == "original":
@@ -61,6 +85,7 @@ def degrade(image, kind, value):
     raise ValueError(f"Unknown degradation: {kind}")
 
 
+# Load and validate the held-out test split rows from metadata.csv
 def load_test(root, limit):
     metadata = root / "metadata.csv"
     df = pd.read_csv(metadata)
@@ -85,6 +110,7 @@ def load_test(root, limit):
     return df.rename(columns={"label": "true_label"}).reset_index(drop=True)
 
 
+# Run batched inference on the test split with the given degradation applied after resize
 def predict(df, root, model, device, batch_size, kind, value):
     # Reuse the resize, tensor conversion and normalization from src.dataset.
     eval_tf = get_transforms(224)[1]
@@ -113,6 +139,7 @@ def predict(df, root, model, device, batch_size, kind, value):
     return result
 
 
+# Generate 2x3 degradation robustness line-plot grids for each (stage, class_weights) pair
 def plots(data, out):
     import matplotlib
     matplotlib.use("Agg")
@@ -146,9 +173,12 @@ def plots(data, out):
         plt.close(fig)
 
 
+# CLI entry point: validate inputs, run all 16 checkpoints x 10 conditions, and export results
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path, help="Team outputs.zip checkpoint archive")
+    # === EDITED: Replaced required `archive` zip arg with optional `--outputs` directory ===
+    parser.add_argument("--outputs", type=Path, default=Path("outputs"), help="Directory containing trained run folders")
+    # === END EDITED ===
     parser.add_argument("--splits", type=Path, default=DEFAULT_SPLITS_DIR)
     parser.add_argument("--out", type=Path, default=Path("outputs/degradation_results"))
     parser.add_argument("--batch-size", type=int, default=16)
@@ -160,8 +190,10 @@ def main():
         parser.error("Batch size must be positive; limits must be nonnegative.")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA is unavailable. Use --device cpu.")
-    if not args.archive.is_file():
-        parser.error(f"Checkpoint archive not found: {args.archive}")
+    # === EDITED: Validate unzipped outputs directory instead of zip file ===
+    if not args.outputs.is_dir():
+        parser.error(f"Outputs directory not found: {args.outputs}")
+    # === END EDITED ===
     if args.out.exists() and any(args.out.iterdir()):
         parser.error(f"Output folder is not empty: {args.out}. Use a fresh --out folder.")
     df = load_test(args.splits, args.limit_per_class)
@@ -179,8 +211,9 @@ def main():
         "status": "in_progress",
         "dataset": "original held-out test split",
         "metadata_sha256": hashlib.sha256((args.splits / "metadata.csv").read_bytes()).hexdigest(),
-        "checkpoint_archive": args.archive.name,
-        "checkpoint_archive_bytes": args.archive.stat().st_size,
+        # === EDITED: Record outputs directory path instead of zip archive metadata ===
+        "outputs_dir": str(args.outputs),
+        # === END EDITED ===
         "git_commit": git_commit,
         "n_images": len(df),
         "class_counts": df.true_label.value_counts().to_dict(),
@@ -205,43 +238,43 @@ def main():
     start_time = time.monotonic()
     print(f"Images: {len(df)} | Runs: {len(run_items)} | Conditions: {len(CONDITIONS)}", flush=True)
 
-    with zipfile.ZipFile(args.archive) as z:
-        files = index(z)
-        for name, tags in run_items:
-            saved_base = baseline(z, files, name)
-            model = build_classifier(model_name=tags["model"], pretrained=False)
-            state = torch.load(io.BytesIO(z.read(files[name, "best_model.pt"])),
-                               map_location="cpu", weights_only=True)
-            model.load_state_dict(state)
-            del state
-            model.to(device).eval()
-            clean = None
-            for condition, kind, value in CONDITIONS:
-                result = predict(df, args.splits, model, device, args.batch_size, kind, value)
-                stats = summarize(result)
-                if condition == "original":
-                    clean = stats
-                    if not args.limit_per_class:
-                        delta = stats["accuracy"] - saved_base["accuracy"]
-                        if abs(delta) > 1e-4:
-                            print(f"WARNING: clean accuracy differs from archived baseline by {delta:.6f}; investigate.", flush=True)
-                row = dict(run_name=name, **tags, condition=condition, degradation=kind,
-                           severity=value, **stats,
-                           false_positive_rate=stats["fp"] / stats["n_real"],
-                           false_negative_rate=stats["fn"] / stats["n_ai"],
-                           archived_baseline_accuracy=saved_base["accuracy"],
-                           archived_baseline_ai_recall=saved_base["ai_recall"],
-                           accuracy_change_pp=100 * (stats["accuracy"] - clean["accuracy"]),
-                           ai_recall_change_pp=100 * (stats["ai_recall"] - clean["ai_recall"]),
-                           roc_auc_change_pp=100 * (stats["roc_auc"] - clean["roc_auc"]))
-                result.assign(run_name=name, **tags, condition=condition).to_csv(
-                    pred_file, mode="a", header=not pred_file.exists(), index=False, compression="gzip"
-                )
-                rows.append(row)
-                pd.DataFrame(rows).to_csv(args.out / "summary_metrics.csv", index=False)
-                print(f"{name} | {condition} | accuracy={stats['accuracy']:.4f} | "
-                      f"elapsed={(time.monotonic()-start_time)/60:.1f} min", flush=True)
-            del model
+    # === EDITED: Read checkpoints and baselines directly from unzipped outputs/ directory ===
+    files = index(args.outputs)
+    for name, tags in run_items:
+        saved_base = baseline(files, name)
+        model = build_classifier(model_name=tags["model"], pretrained=False)
+        state = torch.load(files[name, "best_model.pt"], map_location="cpu", weights_only=True)
+        model.load_state_dict(state)
+        del state
+        model.to(device).eval()
+        clean = None
+        for condition, kind, value in CONDITIONS:
+            result = predict(df, args.splits, model, device, args.batch_size, kind, value)
+            stats = summarize(result)
+            if condition == "original":
+                clean = stats
+                if not args.limit_per_class:
+                    delta = stats["accuracy"] - saved_base["accuracy"]
+                    if abs(delta) > 1e-4:
+                        print(f"WARNING: clean accuracy differs from archived baseline by {delta:.6f}; investigate.", flush=True)
+            row = dict(run_name=name, **tags, condition=condition, degradation=kind,
+                       severity=value, **stats,
+                       false_positive_rate=stats["fp"] / stats["n_real"],
+                       false_negative_rate=stats["fn"] / stats["n_ai"],
+                       archived_baseline_accuracy=saved_base["accuracy"],
+                       archived_baseline_ai_recall=saved_base["ai_recall"],
+                       accuracy_change_pp=100 * (stats["accuracy"] - clean["accuracy"]),
+                       ai_recall_change_pp=100 * (stats["ai_recall"] - clean["ai_recall"]),
+                       roc_auc_change_pp=100 * (stats["roc_auc"] - clean["roc_auc"]))
+            result.assign(run_name=name, **tags, condition=condition).to_csv(
+                pred_file, mode="a", header=not pred_file.exists(), index=False, compression="gzip"
+            )
+            rows.append(row)
+            pd.DataFrame(rows).to_csv(args.out / "summary_metrics.csv", index=False)
+            print(f"{name} | {condition} | accuracy={stats['accuracy']:.4f} | "
+                  f"elapsed={(time.monotonic()-start_time)/60:.1f} min", flush=True)
+        del model
+    # === END EDITED ===
 
     data = pd.DataFrame(rows)
     plots(data, args.out)
